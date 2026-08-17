@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tampa Bay Child Welfare Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16292B; --ground:#EDF0EC; --card:#FFF; --rule:#D2D9D4; --muted:#64736F;
+    --rel:#2E6E6B; --nonrel:#4A6FA5; --foster:#6E9B8F; --group:#B08A4F;
+    --p1:#2E6E6B; --p2:#4A6FA5; --p3:#6E9B8F; --p4:#B08A4F; --p5:#8A6FA8; --p6:#93A19C;
+    --flag:#A8571F; --pending:#9AA6A2;
+    --display:"Fraunces",Georgia,serif;
+    --body:"Public Sans",-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
+       font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px 80px}
+
+  header{padding:46px 0 22px}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--muted);margin:0 0 12px}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.1;
+     margin:0 0 12px;letter-spacing:-.015em}
+  .standfirst{margin:0;max-width:62ch;color:var(--muted);font-size:1rem}
+
+  .statusbar{display:flex;flex-wrap:wrap;gap:9px 24px;align-items:center;font-family:var(--mono);
+             font-size:11px;color:var(--muted);padding:13px 0;
+             border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:8px}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:1px}
+  .dot.ok{background:var(--rel)} .dot.old{background:var(--flag)} .dot.none{background:var(--pending)}
+
+  /* county section */
+  .county{padding:38px 0 6px}
+  .county > h2{font-family:var(--display);font-weight:600;font-size:1.5rem;margin:0 0 3px;
+               letter-spacing:-.01em}
+  .county > .cx{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:0 0 20px;
+                letter-spacing:.03em}
+  .areanote{background:#FFF6E8;border:1px solid #E6C99A;border-radius:3px;padding:12px 14px;
+            font-size:.8rem;line-height:1.55;color:#5C4A33;margin:-8px 0 20px;max-width:74ch}
+
+  .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:14px}
+  .wide{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+
+  .tile{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+        padding:16px 17px 0;display:flex;flex-direction:column;min-height:158px}
+  .tile h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+           color:var(--muted);margin:0 0 12px;font-weight:500;line-height:1.4}
+  .num{font-family:var(--mono);font-size:1.95rem;font-weight:500;letter-spacing:-.03em;
+       line-height:1;margin-bottom:7px}
+  .num .u{font-size:.95rem;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .num.pending{font-size:.8rem;color:var(--pending);letter-spacing:.02em;line-height:1.4;font-weight:400}
+  .cap{font-size:.775rem;color:var(--muted);line-height:1.4;margin:0 0 14px}
+
+  .src{margin:auto -17px 0;padding:9px 17px;border-top:1px solid var(--rule);background:#F7F9F7;
+       display:flex;justify-content:space-between;align-items:center;gap:10px;
+       font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .src a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .src a:hover{color:var(--ink)}
+  .src a svg{flex:none}
+
+  /* wide tiles */
+  .tile.w h3{margin-bottom:14px}
+  .stack{display:flex;height:34px;border-radius:2px;overflow:hidden;background:#E2E7E3;margin-bottom:14px}
+  .seg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);
+       font-size:10.5px}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;font-family:var(--mono);
+          font-size:10px;color:var(--muted);margin-bottom:10px}
+  .legend b{color:var(--ink);font-weight:500}
+  .taxon{font-family:var(--mono);font-size:9.5px;color:var(--muted);line-height:1.5;
+         margin:0 0 12px;padding-left:9px;border-left:2px solid var(--rule)}
+  .sw{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:6px;vertical-align:-1px}
+  .rate{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+  .rate .pct{font-family:var(--mono);font-size:2.4rem;font-weight:500;letter-spacing:-.03em;line-height:1}
+  .rate .of{font-family:var(--mono);font-size:.8rem;color:var(--muted);line-height:1.4}
+
+  .empty{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px dashed var(--rule);
+         border-radius:2px;padding:12px 13px;margin-bottom:14px;text-align:center}
+
+  footer{padding:34px 0 0;border-top:1px solid var(--rule);margin-top:44px}
+  footer h2{font-family:var(--display);font-size:1.05rem;margin:0 0 11px;font-weight:600}
+  footer p{margin:0 0 11px;font-size:.85rem;color:var(--muted);max-width:68ch;line-height:1.6}
+  a:focus-visible{outline:2px solid var(--rel);outline-offset:3px}
+
+  @media(max-width:1000px){ .tiles{grid-template-columns:repeat(3,1fr)} .wide{grid-template-columns:1fr} }
+  @media(max-width:620px){
+    .tiles{grid-template-columns:repeat(2,1fr)} .wrap{padding:0 16px 60px}
+    .num{font-size:1.6rem} .legend{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Tampa Bay Foster Care &amp; Adoption Alliance</p>
+    <h1>Child Welfare Dashboard</h1>
+    <p class="standfirst">Children in care, placement, reunification and aging out across Hillsborough,
+       Pinellas and Pasco counties. Every figure links to the source it came from and states the period
+       it covers.</p>
+  </header>
+  <div class="statusbar" id="statusbar"></div>
+  <div id="counties"></div>
+  <footer>
+    <h2>About these figures</h2>
+    <p id="foot1"></p>
+    <p>Definitions differ between sources in ways that change the numbers substantially. A count that
+       excludes children placed with approved relatives is roughly half the size of one that includes them,
+       because about 43% of children in care in these counties live with relatives. Each tile states the
+       period and source so figures are never compared across incompatible definitions.</p>
+  </footer>
+</div>
+
+<script>
+const ARROW='<svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5"/></svg>';
+const FCI="https://fosteringcourtimprovement.org/fl/DCFRegion/Suncoast_Region/";
+const FCI6="https://fosteringcourtimprovement.org/fl/County/Pasco/";
+const DCF="https://www.myflfamilies.com/ocfw-dashboard";
+
+const DATA={
+  meta:{ preview_mode:true, refresh_minutes:30, review_cadence:"quarterly",
+         last_checked:null, last_reviewed:null },
+
+  areas:[
+    { name:"Hillsborough County", circuit:"Circuit 13 · Children's Network of Hillsborough", note:null,
+      children_in_care:{v:2575, as_of:"FFY2022", src:"Fostering Court Improvement", url:FCI,
+        cap:"Children in care on the last day of the federal fiscal year. Includes relative placements."},
+      licensed_homes:{v:null, cap:"Licensed family homes able to take a placement.",
+        src:"Not published at county level", url:DCF},
+      reunified:{v:null,
+        cap:"Children who went home to their family of origin.",
+        src:"Awaiting source", url:DCF},
+      aging_out:{v:null,
+        cap:"Young people who left care because of their age, with no permanent family.",
+        src:"Awaiting source", url:DCF},
+      permanency_12mo:{v:null,
+        cap:"Share of children entering care who reached a permanent home within a year. Florida does not publish a median length of stay; this is the measure it reports instead.",
+        src:"Awaiting source \u2014 CBC Scorecard", url:DCF},
+      placement:{as_of:"FFY2022", src:"Fostering Court Improvement", url:FCI,
+        taxonomy:"Fostering Court Improvement / AFCARS — four categories. Not interchangeable with the six DCF publishes.",
+        parts:[["With relatives",1105,"--p1"],["Non-relative foster",1088,"--p2"],
+               ["Group home",222,"--p4"],["Institution",26,"--p5"]]},
+      reunification_rate:{pct:58, n:553, total:960, as_of:"FFY2022",
+        src:"Fostering Court Improvement", url:FCI}
+    },
+    { name:"Pinellas & Pasco Counties", circuit:"Circuit 6 · Family Support Services of SunCoast",
+      note:"Awaiting the Sixth Circuit figures. Take these from the circuit level rather than adding the two "+
+           "counties together — rates and shares cannot be averaged across counties. For reference, Pinellas "+
+           "alone had 1,580 children in care in FFY2022.",
+      children_in_care:{v:null, cap:"Children in care on the last day of the federal fiscal year.",
+        src:"Awaiting Sixth Circuit source", url:FCI6},
+      licensed_homes:{v:null, cap:"Licensed family homes able to take a placement.",
+        src:"Not published at circuit level", url:DCF},
+      reunified:{v:null, cap:"Children who went home to their family of origin.",
+        src:"Awaiting source", url:DCF},
+      aging_out:{v:null, cap:"Young people who left care because of their age, with no permanent family.",
+        src:"Awaiting source", url:DCF},
+      permanency_12mo:{v:null,
+        cap:"Share of children entering care who reached a permanent home within a year. Florida does not publish a median length of stay; this is the measure it reports instead.",
+        src:"Awaiting source — CBC Scorecard", url:DCF},
+      placement:{as_of:null, src:"Awaiting Sixth Circuit source", url:FCI6, parts:null},
+      reunification_rate:{pct:null, src:"Awaiting Sixth Circuit source", url:FCI6}
+    }
+  ]
+};
+
+const fmtN=n=>n==null?null:n.toLocaleString("en-US");
+
+function srcRow(label,url,as_of){
+  return '<div class="src"><span>'+(as_of||"—")+'</span>'+
+    '<a href="'+url+'" target="_blank" rel="noopener">'+label+' '+ARROW+'</a></div>';
+}
+function tile(title,val,unit,cap,src,url,as_of){
+  let shown;
+  if(val==null){
+    shown='<div class="num pending">awaiting source</div>';
+  }else{
+    const suffix = unit==="months" ? '<span class="u">mo</span>'
+                 : unit==="percent" ? '<span class="u">%</span>' : "";
+    const body = (unit==="months"||unit==="percent") ? val.toFixed(1) : fmtN(val);
+    shown='<div class="num">'+body+suffix+'</div>';
+  }
+  return '<div class="tile"><h3>'+title+'</h3>'+shown+
+    '<p class="cap">'+cap+'</p>'+srcRow(src,url,as_of)+'</div>';
+}
+
+function placementTile(p){
+  const head='<div class="tile w"><h3>Placement mix</h3>';
+  if(!p.parts) return head+
+    '<div class="empty">Awaiting the placement breakdown</div>'+
+    '<p class="taxon">Record all six categories DCF publishes: approved relative, non-relative, '+
+    'licensed foster home, group care, residential treatment, and other. They sum to the total '+
+    'in care, which checks your filter was set correctly.</p>'+
+    '<p class="cap">Where children in care actually live, on the last day of the month.</p>'+
+    srcRow(p.src,p.url,p.as_of)+'</div>';
+
+  const total=p.parts.reduce((s,x)=>s+x[1],0);
+  return head+
+    '<div class="stack">'+p.parts.map(function(x){
+      const pct=x[1]/total*100;
+      return '<div class="seg" style="width:'+pct+'%;background:var('+x[2]+')" '+
+        'title="'+x[0]+': '+fmtN(x[1])+' ('+pct.toFixed(1)+'%)">'+
+        (pct>12?Math.round(pct)+"%":"")+'</div>';}).join("")+'</div>'+
+    '<div class="legend">'+p.parts.map(x=>
+      '<span><span class="sw" style="background:var('+x[2]+')"></span>'+x[0]+
+      ' <b>'+fmtN(x[1])+'</b></span>').join("")+'</div>'+
+    (p.taxonomy?'<p class="taxon">Categories: '+p.taxonomy+'</p>':'')+
+    '<p class="cap">Where children in care actually live. Most are with relatives, not in foster homes.</p>'+
+    srcRow(p.src,p.url,p.as_of)+'</div>';
+}
+
+function rateTile(r){
+  if(r.pct==null) return '<div class="tile w"><h3>Reunification rate</h3>'+
+    '<div class="empty">Awaiting source</div>'+
+    '<p class="cap">Share of children leaving care who returned safely to their family.</p>'+
+    srcRow(r.src,r.url,r.as_of)+'</div>';
+  return '<div class="tile w"><h3>Reunification rate</h3>'+
+    '<div class="rate"><span class="pct">'+r.pct+'<span class="u">%</span></span>'+
+    '<span class="of">'+fmtN(r.n)+' reunifications<br>of '+fmtN(r.total)+' exits</span></div>'+
+    '<p class="cap">Share of children leaving care who returned safely to their family of origin. '+
+    'Excludes exits to guardianship or adoption.</p>'+srcRow(r.src,r.url,r.as_of)+'</div>';
+}
+
+function render(d){
+  let live=0, waiting=0;
+  document.getElementById("counties").innerHTML = d.areas.map(function(c){
+    [c.children_in_care,c.licensed_homes,c.reunified,c.aging_out,c.permanency_12mo]
+      .forEach(t=>{ t.v==null?waiting++:live++; });
+    c.placement.parts?live++:waiting++;
+    c.reunification_rate.pct==null?waiting++:live++;
+
+    return '<section class="county"><h2>'+c.name+'</h2><p class="cx">'+c.circuit+'</p>'+
+      (c.note?'<p class="areanote">'+c.note+'</p>':'')+
+      '<div class="tiles">'+
+        tile("Children in care",c.children_in_care.v,null,c.children_in_care.cap,
+             c.children_in_care.src,c.children_in_care.url,c.children_in_care.as_of)+
+        tile("Licensed homes",c.licensed_homes.v,null,c.licensed_homes.cap,
+             c.licensed_homes.src,c.licensed_homes.url,c.licensed_homes.as_of)+
+        tile("Children reunified",c.reunified.v,null,c.reunified.cap,
+             c.reunified.src,c.reunified.url,c.reunified.as_of)+
+        tile("Youth aging out",c.aging_out.v,null,c.aging_out.cap,
+             c.aging_out.src,c.aging_out.url,c.aging_out.as_of)+
+        tile("Permanency within 12 months",c.permanency_12mo.v,"percent",c.permanency_12mo.cap,
+             c.permanency_12mo.src,c.permanency_12mo.url,c.permanency_12mo.as_of)+
+      '</div><div class="wide">'+placementTile(c.placement)+rateTile(c.reunification_rate)+'</div>'+
+      '</section>';
+  }).join("");
+
+  document.getElementById("statusbar").innerHTML=
+    '<span><span class="dot ok"></span>'+live+' figures sourced</span>'+
+    '<span><span class="dot none"></span>'+waiting+' awaiting source</span>'+
+    '<span><span class="dot old"></span>Verified quarterly · Jan · Apr · Jul · Oct</span>'+
+    '<span style="margin-left:auto">Page refreshes every '+d.meta.refresh_minutes+' min</span>';
+
+  document.getElementById("foot1").textContent =
+    "Figures currently shown are from the federal fiscal year ending September 2022, the most recent "+
+    "period for which consistent county-level data is published. Florida reports newer figures by "+
+    "judicial circuit rather than county, and through a dashboard that cannot be read automatically, "+
+    "so current numbers are verified by hand four times a year.";
+}
+render(DATA);
+
+async function refresh(){
+  try{
+    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){
+      const live=await r.json();
+      if(live && live.areas && live.areas.length) render(live);
+    }
+  }catch(e){ /* keep the embedded snapshot rather than blanking the page */ }
+}
+refresh();
+setInterval(refresh, (DATA.meta.refresh_minutes||30)*60*1000);
+</script>
+</body>
+</html>
