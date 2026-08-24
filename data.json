@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "preview_mode": false,
+    "last_checked": "2026-08-24T15:31:11.220Z",
+    "last_reviewed": "2026-08-24",
+    "refresh_minutes": 30,
+    "review_cadence": "quarterly"
+  },
+  "areas": [
+    {
+      "name": "Hillsborough County",
+      "circuit": "Circuit 13 · Children's Network of Hillsborough",
+      "note": null,
+      "children_in_care": {
+        "v": 1099,
+        "as_of": "2026-06",
+        "cap": "Children living away from their parents on the last day of the month. Includes relative placements.",
+        "src": "Florida DCF, Children in Out-of-Home Care Monthly Trend",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "licensed_homes": {
+        "v": 663,
+        "as_of": "2026-06",
+        "cap": "Licensed family homes able to take a placement.",
+        "src": "Florida DCF, Foster Home Bed Capacity by CBC Lead Agency",
+        "url": "https://www.myflfamilies.com/services/child-family/placement-data"
+      },
+      "reunified": {
+        "v": 11,
+        "as_of": "2026-06",
+        "cap": "Children who went home to their family of origin.",
+        "src": "Florida DCF, Children & Young Adults Exiting Out-of-Home Care",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "aging_out": {
+        "v": 3,
+        "as_of": "2026-06",
+        "cap": "Young people who left care because of their age, with no permanent family.",
+        "src": "Florida DCF, Children & Young Adults Exiting Out-of-Home Care",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "placement": {
+        "as_of": "2026-06",
+        "taxonomy": "Florida DCF — six categories. Not interchangeable with the four-category schemes used by the statute or by AFCARS.",
+        "src": "Florida DCF, Children in Out-of-Home Care by Placement Type",
+        "url": "https://www.myflfamilies.com/services/child-family/placement-data",
+        "parts": [
+          [
+            "Approved relative",
+            217,
+            "--p1"
+          ],
+          [
+            "Non-relative",
+            68,
+            "--p2"
+          ],
+          [
+            "Licensed foster home",
+            566,
+            "--p3"
+          ],
+          [
+            "Group care",
+            141,
+            "--p4"
+          ],
+          [
+            "Residential treatment",
+            4,
+            "--p5"
+          ],
+          [
+            "Other",
+            103,
+            "--p6"
+          ]
+        ]
+      },
+      "permanency_12mo": {
+        "v": 21.12,
+        "benchmark": 40.5,
+        "benchmark_label": "statewide goal",
+        "as_of": null,
+        "cap": "Share of children entering care who reached a permanent home within a year, and did not re-enter care.",
+        "src": "Florida DCF, Children Entering Care Who Achieve Permanency within 12 Months",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "reunification_rate": {
+        "pct": 10.7,
+        "n": 11,
+        "total": 103,
+        "as_of": "2026-06",
+        "src": "Florida DCF, CBC Scorecard",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      }
+    },
+    {
+      "name": "Pinellas & Pasco Counties",
+      "circuit": "Circuit 6 · Family Support Services of SunCoast",
+      "note": null,
+      "children_in_care": {
+        "v": 1114,
+        "as_of": "2026-06",
+        "cap": "Children living away from their parents on the last day of the month. Includes relative placements.",
+        "src": "Florida DCF, Children in Out-of-Home Care Monthly Trend",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "licensed_homes": {
+        "v": 496,
+        "as_of": "2026-06",
+        "cap": "Licensed family homes able to take a placement.",
+        "src": "Florida DCF, Foster Home Bed Capacity by CBC Lead Agency",
+        "url": "https://www.myflfamilies.com/services/child-family/placement-data"
+      },
+      "reunified": {
+        "v": 8,
+        "as_of": "2026-06",
+        "cap": "Children who went home to their family of origin.",
+        "src": "Florida DCF, Children & Young Adults Exiting Out-of-Home Care",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "aging_out": {
+        "v": 9,
+        "as_of": "2026-06",
+        "cap": "Young people who left care because of their age, with no permanent family.",
+        "src": "Florida DCF, Children & Young Adults Exiting Out-of-Home Care",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "placement": {
+        "as_of": "2026-06",
+        "taxonomy": "Florida DCF — six categories. Not interchangeable with the four-category schemes used by the statute or by AFCARS.",
+        "src": "Florida DCF, Children in Out-of-Home Care by Placement Type",
+        "url": "https://www.myflfamilies.com/services/child-family/placement-data",
+        "parts": [
+          [
+            "Approved relative",
+            175,
+            "--p1"
+          ],
+          [
+            "Non-relative",
+            59,
+            "--p2"
+          ],
+          [
+            "Licensed foster home",
+            484,
+            "--p3"
+          ],
+          [
+            "Group care",
+            217,
+            "--p4"
+          ],
+          [
+            "Residential treatment",
+            14,
+            "--p5"
+          ],
+          [
+            "Other",
+            165,
+            "--p6"
+          ]
+        ]
+      },
+      "permanency_12mo": {
+        "v": 3.1,
+        "benchmark": 40.5,
+        "benchmark_label": "statewide goal",
+        "as_of": "2026-07",
+        "cap": "Share of children entering care who reached a permanent home within a year, and did not re-enter care.",
+        "src": "Florida DCF, Children Entering Care Who Achieve Permanency within 12 Months",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      },
+      "reunification_rate": {
+        "pct": 17.4,
+        "n": 8,
+        "total": 46,
+        "as_of": "2026-06",
+        "src": "Florida DCF, CBC Scorecard",
+        "url": "https://www.myflfamilies.com/ocfw-dashboard"
+      }
+    }
+  ]
+}
